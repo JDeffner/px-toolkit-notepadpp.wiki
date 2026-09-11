@@ -2,6 +2,12 @@
 
 Language tools for Crusader Kings III, Victoria 3, and Europa Universalis V mods. The plugin connects Notepad++ to [px-lsp](https://github.com/JDeffner/paradox-modding-toolkit).
 
+## Maintainer wanted
+
+I do not use Notepad++ myself. I will look into reported issues, but [PX Toolkit for VS Code](https://github.com/JDeffner/paradox-modding-toolkit) has priority. Anyone interested is welcome to take over maintenance of this plugin. [Open an issue](https://github.com/JDeffner/px-toolkit-notepadpp/issues) to report a problem or discuss the handover.
+
+## Documentation
+
 Start with [Installation](Installation), then see [Language features](Language-features) for completion, navigation, diagnostics, and edit previews.
 
 | Page | Contents |

@@ -25,6 +25,8 @@ The runner builds a separate test DLL and uses isolated portable Notepad++ insta
 
 The September 11 audit fixes are unreleased. The existing 0.2.0 archive does not contain them.
 
+An additional rendering fix keeps folding in Notepad++'s folding margin and preserves its change-history margin. This prevents unsaved-change markers from coloring entire lines orange. Native tests check fold controls and change markers after an edit. This fix is also unreleased.
+
 | Boundary | Corrected behavior |
 |---|---|
 | Completion | Checks document revision, buffer, server generation, request identity, and caret before display and insertion. Server edit ranges use the shared validator. |
