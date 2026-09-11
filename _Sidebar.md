@@ -1,0 +1,6 @@
+- [Home](Home)
+- [Installation](Installation)
+- [Language features](Language-features)
+- [Settings and updates](Settings-and-updates)
+- [Troubleshooting](Troubleshooting)
+- [Development](Development)
