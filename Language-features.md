@@ -1,6 +1,6 @@
 # Language features
 
-Open the plugin menu under **Plugins > Paradox Modding Toolkit**. Shortcuts can be changed in Notepad++'s Shortcut Mapper.
+These instructions cover unreleased 0.2.1 and the tools introduced in 0.2.0. Open the plugin menu under **Plugins > Paradox Modding Toolkit**. Shortcuts can be changed in Notepad++'s Shortcut Mapper.
 
 | Feature | Use |
 |---|---|
@@ -8,7 +8,7 @@ Open the plugin menu under **Plugins > Paradox Modding Toolkit**. Shortcuts can 
 | Hover | Keep the pointer over a symbol. A diagnostic at that position is included in the calltip. |
 | Go to definition | Press F12. When several definitions are returned, the plugin opens the first and reports the count. |
 | Find references | Press Shift+F12. Open a result to jump to its location. Declarations are included. |
-| Workspace symbols | Enter a query in the Symbols tab and choose Search. |
+| Workspace symbols | Enter a query in the Symbols tab and choose **Find symbols**. |
 | Outline | Open the Outline tab to see symbols in the current file. |
 | Problems | Filter server-reported diagnostics by severity or current file. This is not a scan of every unopened file. |
 | Rename | Press F2, enter the new name, and choose Preview rename. |
@@ -32,8 +32,12 @@ Changes to existing files remain in unsaved tabs. Each existing file has its own
 
 A localization quick fix can create a file on disk. New-file creation has no editor undo operation. File deletion and file rename operations are not supported. Actions that require an unsupported editor command do not execute.
 
-## Completion in development builds
+## Completion in 0.2.1
 
-The unreleased reliability fixes bind a completion result to the document, caret, and server session that requested it. Moving the caret or changing the document makes an old result unusable. The plugin checks the context again before insertion and applies the validated server range without extending it to a different caret position.
+Unreleased 0.2.1 binds a completion result to the document, caret, and server session that requested it. Moving the caret or changing the document makes an old result unusable. The plugin checks the context again before insertion and applies the validated server range without extending it to a different caret position.
 
 A discarded popup is expected when you move or type before the result arrives. Press Ctrl+Space at the desired position to request a fresh result. These changes are not in the existing 0.2.0 archive.
+
+## Colors while editing
+
+In 0.2.1, unchanged semantic tokens keep their colors while the next server response is pending. Tokens changed by an edit use lexical colors until a current semantic result arrives. Folding uses the editor's fold margin and preserves the separate change-history gutter, fixing the orange lines seen after edits in 0.2.0.

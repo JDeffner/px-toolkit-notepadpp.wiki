@@ -4,3 +4,6 @@
 - [Settings and updates](Settings-and-updates)
 - [Troubleshooting](Troubleshooting)
 - [Development](Development)
+- [Contributing](https://github.com/JDeffner/px-toolkit-notepadpp/blob/main/CONTRIBUTING.md)
+- [Support](https://github.com/JDeffner/px-toolkit-notepadpp/blob/main/SUPPORT.md)
+- [Security policy](https://github.com/JDeffner/px-toolkit-notepadpp/blob/main/SECURITY.md)

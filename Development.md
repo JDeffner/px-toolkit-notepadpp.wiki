@@ -2,7 +2,7 @@
 
 ## Build and test
 
-Use Windows with Visual Studio 2022 Build Tools and the Desktop development with C++ workload. The project uses MSBuild and C++17.
+Use Windows 10 or later with Visual Studio 2022 Build Tools and the Desktop development with C++ workload. ARM64 builds also need the MSVC ARM64 build tools. The project uses MSBuild and C++17.
 
 ```powershell
 .\build.cmd
@@ -10,7 +10,17 @@ Use Windows with Visual Studio 2022 Build Tools and the Desktop development with
 .\test\updater-tests.ps1
 ```
 
-`package.cmd` builds the production DLL, runs the unit and transport tests, verifies the pinned server archive, and creates the distributable ZIP under `build`. The production DLL is `build/x64/Release/PxToolkit.dll`.
+`build.cmd` and `package.cmd` accept `x86`, `x64`, or `arm64`; the default is `x64`. Packaging verifies the pinned server and runtime archives, checks the DLL and Node architecture, and creates `build/PxToolkit-0.2.1-win-<arch>.zip`. Helper and transport tests and the server version command run when the host can execute the target. ARM64 cross-builds on x64 skip execution; they do not establish ARM64 runtime behavior.
+
+| Argument | MSBuild platform and production directory | Bundled runtime |
+|---|---|---|
+| `x86` | `Win32`, `build/Win32/Release` | Windows x86 Node 22.23.2 |
+| `x64` | `x64`, `build/x64/Release` | Windows x64 Node 24.18.1 |
+| `arm64` | `ARM64`, `build/ARM64/Release` | Windows ARM64 Node 22.23.2 |
+
+All packages contain the same px-lsp 0.3.4 JavaScript and data. Run package commands one at a time because they share the extracted upstream server directory. CI is configured to build all three architectures and run executable checks and native smoke tests in light and dark modes on matching Windows hosts. Updater tests run in the x64 job. These are configured checks; recorded results are listed in the integration document.
+
+The client sets Node's old-space heap ceiling to 1 GiB for x86 and 4 GiB for x64/ARM64. A 4 GiB ceiling causes the bundled 32-bit Node process to fail during startup. Native server initialization is the regression check for this launch requirement.
 
 For native tests, put the official `npp.8.9.8.portable.x64.zip` archive in `build` and run `package.cmd` first. Then run:
 
@@ -19,13 +29,21 @@ For native tests, put the official `npp.8.9.8.portable.x64.zip` archive in `buil
 .\test\native-smoke.ps1 -Dark
 ```
 
-The runner builds a separate test DLL and uses isolated portable Notepad++ instances with fixture mods. Results and screenshots go into `build/native-smoke-*`. Add `-KeepOpen` to inspect the fixture after a run. Do not install or ship `build/smoke-dll/PxToolkit.dll`.
+For x86, use `npp.8.9.8.portable.zip`, run `package.cmd x86`, and add `-Architecture x86` to each smoke command. For ARM64, use `npp.8.9.8.portable.arm64.zip`, run `package.cmd arm64`, and add `-Architecture arm64` on an ARM64 Windows host.
+
+The runner builds a separate test DLL and uses isolated portable Notepad++ instances with fixture mods. Results and screenshots go into `build/native-smoke-*`. Add `-KeepOpen` to inspect the fixture after a run. Do not install or ship any `build/smoke-dll*` DLL. Use the production package.
+
+See [Contributing](https://github.com/JDeffner/px-toolkit-notepadpp/blob/main/CONTRIBUTING.md) for pull requests and [integration validation](https://github.com/JDeffner/px-toolkit-notepadpp/blob/main/docs/notepadpp-integration.md#validation) for recorded results and limits. Wine on Linux and macOS is experimental and untested; a native Windows run does not verify it.
 
 ## Reliability fixes in development
 
-The September 11 audit fixes are unreleased. The existing 0.2.0 archive does not contain them.
+The reliability fixes are prepared for unreleased 0.2.1. The existing 0.2.0 archive does not contain them.
 
 An additional rendering fix keeps folding in Notepad++'s folding margin and preserves its change-history margin. This prevents unsaved-change markers from coloring entire lines orange. Native tests check fold controls and change markers after an edit. This fix is also unreleased.
+
+Unchanged semantic tokens retain their colors across edits and undo while a new server result is pending. Cached ranges shift with inserted or deleted text; changed tokens fall back to lexical colors. Native regressions check retention before the server can respond.
+
+JSON-RPC validation accepts both object and array parameters. The bundled server sends `paradox/indexChanged` with `[null]`; rejecting that valid notification caused false language-server errors. Scalar parameters remain invalid, and feature handlers validate their own payloads.
 
 | Boundary | Corrected behavior |
 |---|---|

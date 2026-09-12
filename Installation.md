@@ -1,11 +1,22 @@
 # Installation
 
-Use 64-bit Notepad++ on Windows 10 or later. Plugin 0.2.0 was tested with Notepad++ 8.9.8. The release includes Node and LSP 0.3.4; a separate Node installation is not required.
+**Version 0.2.1 is unreleased.** Its packages target Windows x86, x64, and ARM64. The existing 0.2.0 release is x64 only. Packages include px-lsp 0.3.4 and Windows Node; you do not need a separate Node installation.
 
-1. Download the Windows x64 plugin archive from [Releases](https://github.com/JDeffner/px-toolkit-notepadpp/releases).
-2. Close Notepad++.
+## Windows
+
+Use Windows 10 or later and choose the package that matches the architecture of **Notepad++**, even if Windows has a different architecture. The native editor tests use Notepad++ 8.9.8. See [validation](https://github.com/JDeffner/px-toolkit-notepadpp/blob/main/docs/notepadpp-integration.md#validation) for tested configurations and limits.
+
+| Notepad++ architecture | 0.2.1 package |
+|---|---|
+| 32-bit x86 | `PxToolkit-0.2.1-win-x86.zip` |
+| 64-bit x64 | `PxToolkit-0.2.1-win-x64.zip` |
+| ARM64 | `PxToolkit-0.2.1-win-arm64.zip` |
+
+1. Download the matching plugin archive from [Releases](https://github.com/JDeffner/px-toolkit-notepadpp/releases) when available, or build it from source.
+2. Save your files and close Notepad++.
 3. Extract the complete `PxToolkit` folder into the Notepad++ `plugins` folder.
 4. Start Notepad++ and open a supported file inside a mod.
+5. Open **Plugins > Paradox Modding Toolkit > Options**, select your game, and configure the game data folder if you want vanilla files indexed.
 
 The resulting layout includes:
 
@@ -14,6 +25,7 @@ Notepad++/
   plugins/
     PxToolkit/
       PxToolkit.dll
+      architecture.txt
       px-lsp/
         px-lsp.cmd
         node.exe
@@ -25,6 +37,18 @@ Notepad++/
 
 Keep the license and notice files from the archive. Copying only the DLL leaves the bundled server unavailable. Replacing the plugin files retains settings stored in the plugin configuration folder.
 
+Use x64 or ARM64 Notepad++ for large vanilla or mod indexes. The x86 server has a 1 GiB JavaScript heap limit because of its smaller address space; the other architectures use 4 GiB.
+
+## Wine on Linux or macOS
+
+**Wine support is experimental and untested.** It runs the Windows plugin inside Windows Notepad++. There is no native Linux or macOS plugin.
+
+Install and run Windows Notepad++ in a Wine prefix configured for Windows 10 or later, then use the Windows plugin package matching that editor's architecture. Your Wine distribution must support both the editor and the included Windows `node.exe`. On Apple Silicon, this also depends on the Windows architecture support provided by your Wine distribution.
+
+Extract the complete `PxToolkit` folder into that Notepad++ installation's `plugins` folder within the same prefix. The bundled `.cmd` launcher and Node run there. Do not point the custom launcher at a native Linux or macOS executable. Enter game and documentation folders using Windows paths visible in the prefix, such as a mapped drive path, rather than POSIX paths.
+
+The bundled server does not need PowerShell to start. Managed downloads require working Windows PowerShell in that prefix. If it is unavailable, turn off **Check for language server updates** and install new plugin packages manually. For failures, include your OS, Wine distribution and version, prefix architecture, and Notepad++ architecture in the report.
+
 ## Open a recognized mod file
 
 An ancestor directory must contain `descriptor.mod` or a `.metadata` folder. The plugin recognizes `.gui` files, localization `.yml` files, and script `.txt` files in folders such as `common` and `events`. Ordinary text files outside a recognized mod do not start language features.
@@ -33,4 +57,4 @@ Use UTF-8 for non-ASCII text. The plugin refuses language features when the buff
 
 One language-server session serves the active mod. Activating a file in another mod starts a session for that mod. Game data can take time to index. The status bar reports the connection and indexing state.
 
-If game data is missing, open **Plugins > Paradox Modding Toolkit > Options** and check the game, game installation path, and logs path. See [Settings and updates](Settings-and-updates).
+A blank game data folder disables vanilla file indexing. It does not trigger installation detection. A blank script docs folder uses bundled documentation for your selected game. See [Settings and updates](Settings-and-updates) for both paths.
