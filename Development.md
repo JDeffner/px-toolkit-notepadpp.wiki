@@ -20,6 +20,8 @@ Use Windows 10 or later with Visual Studio 2022 Build Tools and the Desktop deve
 
 All packages contain the same px-lsp 0.3.4 JavaScript and data. Run package commands one at a time because they share the extracted upstream server directory. CI is configured to build all three architectures and run executable checks and native smoke tests in light and dark modes on matching Windows hosts. Updater tests run in the x64 job. These are configured checks; recorded results are listed in the integration document.
 
+[The Windows validation run](https://github.com/JDeffner/px-toolkit-notepadpp/actions/runs/34670696416) passed for source commit `4281aa4` on x86, x64, and native ARM64. Each architecture passed all 56 editor assertions in both light and dark modes. Wine remains experimental and untested.
+
 The client sets Node's old-space heap ceiling to 1 GiB for x86 and 4 GiB for x64/ARM64. A 4 GiB ceiling causes the bundled 32-bit Node process to fail during startup. Native server initialization is the regression check for this launch requirement.
 
 For native tests, put the official `npp.8.9.8.portable.x64.zip` archive in `build` and run `package.cmd` first. Then run:
