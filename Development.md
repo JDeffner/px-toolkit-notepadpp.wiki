@@ -10,7 +10,7 @@ Use Windows 10 or later with Visual Studio 2022 Build Tools and the Desktop deve
 .\test\updater-tests.ps1
 ```
 
-`build.cmd` and `package.cmd` accept `x86`, `x64`, or `arm64`; the default is `x64`. Packaging verifies the pinned server and runtime archives, checks the DLL and Node architecture, and creates `build/PxToolkit-0.2.1-win-<arch>.zip`. Helper and transport tests and the server version command run when the host can execute the target. ARM64 cross-builds on x64 skip execution; they do not establish ARM64 runtime behavior.
+`build.cmd` and `package.cmd` accept `x86`, `x64`, or `arm64`; the default is `x64`. Packaging verifies the pinned server and runtime archives, checks the DLL and Node architecture, and creates `build/PxToolkit-NotepadPlusPlus-0.2.1-win-<arch>.zip`. Helper and transport tests and the server version command run when the host can execute the target. ARM64 cross-builds on x64 skip execution; they do not establish ARM64 runtime behavior.
 
 | Argument | MSBuild platform and production directory | Bundled runtime |
 |---|---|---|
@@ -20,7 +20,7 @@ Use Windows 10 or later with Visual Studio 2022 Build Tools and the Desktop deve
 
 All packages contain the same px-lsp 0.3.4 JavaScript and data. Run package commands one at a time because they share the extracted upstream server directory. CI is configured to build all three architectures and run executable checks and native smoke tests in light and dark modes on matching Windows hosts. Updater tests run in the x64 job. These are configured checks; recorded results are listed in the integration document.
 
-[The Windows validation run](https://github.com/JDeffner/px-toolkit-notepadpp/actions/runs/34670696416) passed for source commit `4281aa4` on x86, x64, and native ARM64. Each architecture passed all 56 editor assertions in both light and dark modes. Wine remains experimental and untested.
+[The 0.2.1 release validation run](https://github.com/JDeffner/px-toolkit-notepadpp/actions/runs/34746746249) passed for source commit `9511952` on x86, x64, and native ARM64. Each architecture passed all 56 editor assertions in both light and dark modes. Wine remains experimental and untested.
 
 The client sets Node's old-space heap ceiling to 1 GiB for x86 and 4 GiB for x64/ARM64. A 4 GiB ceiling causes the bundled 32-bit Node process to fail during startup. Native server initialization is the regression check for this launch requirement.
 
@@ -37,11 +37,11 @@ The runner builds a separate test DLL and uses isolated portable Notepad++ insta
 
 See [Contributing](https://github.com/JDeffner/px-toolkit-notepadpp/blob/main/CONTRIBUTING.md) for pull requests and [integration validation](https://github.com/JDeffner/px-toolkit-notepadpp/blob/main/docs/notepadpp-integration.md#validation) for recorded results and limits. Wine on Linux and macOS is experimental and untested; a native Windows run does not verify it.
 
-## Reliability fixes in development
+## Reliability fixes in plugin 0.2.1
 
-The reliability fixes are prepared for unreleased 0.2.1. The existing 0.2.0 archive does not contain them.
+The reliability fixes are included in plugin version 0.2.1. The existing 0.2.0 archive does not contain them.
 
-An additional rendering fix keeps folding in Notepad++'s folding margin and preserves its change-history margin. This prevents unsaved-change markers from coloring entire lines orange. Native tests check fold controls and change markers after an edit. This fix is also unreleased.
+An additional rendering fix keeps folding in Notepad++'s folding margin and preserves its change-history margin. This prevents unsaved-change markers from coloring entire lines orange. Native tests check fold controls and change markers after an edit.
 
 Unchanged semantic tokens retain their colors across edits and undo while a new server result is pending. Cached ranges shift with inserted or deleted text; changed tokens fall back to lexical colors. Native regressions check retention before the server can respond.
 

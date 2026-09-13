@@ -1,6 +1,6 @@
 # Installation
 
-**Version 0.2.1 is unreleased.** Its packages target Windows x86, x64, and ARM64. The existing 0.2.0 release is x64 only. Packages include px-lsp 0.3.4 and Windows Node; you do not need a separate Node installation.
+**Notepad++ plugin version 0.2.1** supports Windows x86, x64, and ARM64. Each package bundles **px-lsp 0.3.4** and Windows Node; you do not need a separate Node installation. The plugin and the main toolkit have separate version numbers.
 
 ## Windows
 
@@ -8,11 +8,11 @@ Use Windows 10 or later and choose the package that matches the architecture of 
 
 | Notepad++ architecture | 0.2.1 package |
 |---|---|
-| 32-bit x86 | `PxToolkit-0.2.1-win-x86.zip` |
-| 64-bit x64 | `PxToolkit-0.2.1-win-x64.zip` |
-| ARM64 | `PxToolkit-0.2.1-win-arm64.zip` |
+| 32-bit x86 | [PxToolkit-NotepadPlusPlus-0.2.1-win-x86.zip](https://github.com/JDeffner/px-toolkit-notepadpp/releases/download/v0.2.1/PxToolkit-NotepadPlusPlus-0.2.1-win-x86.zip) |
+| 64-bit x64 | [PxToolkit-NotepadPlusPlus-0.2.1-win-x64.zip](https://github.com/JDeffner/px-toolkit-notepadpp/releases/download/v0.2.1/PxToolkit-NotepadPlusPlus-0.2.1-win-x64.zip) |
+| ARM64 | [PxToolkit-NotepadPlusPlus-0.2.1-win-arm64.zip](https://github.com/JDeffner/px-toolkit-notepadpp/releases/download/v0.2.1/PxToolkit-NotepadPlusPlus-0.2.1-win-arm64.zip) |
 
-1. Download the matching plugin archive from [Releases](https://github.com/JDeffner/px-toolkit-notepadpp/releases) when available, or build it from source.
+1. Download the matching ZIP above from this plugin repository. The main toolkit's `px-lsp` ZIP contains only the language server. GitHub's **Source code** downloads require building the plugin.
 2. Save your files and close Notepad++.
 3. Extract the complete `PxToolkit` folder into the Notepad++ `plugins` folder.
 4. Start Notepad++ and open a supported file inside a mod.

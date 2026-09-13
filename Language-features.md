@@ -1,6 +1,6 @@
 # Language features
 
-These instructions cover unreleased 0.2.1 and the tools introduced in 0.2.0. Open the plugin menu under **Plugins > Paradox Modding Toolkit**. Shortcuts can be changed in Notepad++'s Shortcut Mapper.
+These instructions cover plugin version 0.2.1 and the tools introduced in 0.2.0. Open the plugin menu under **Plugins > Paradox Modding Toolkit**. Shortcuts can be changed in Notepad++'s Shortcut Mapper.
 
 | Feature | Use |
 |---|---|
@@ -34,7 +34,7 @@ A localization quick fix can create a file on disk. New-file creation has no edi
 
 ## Completion in 0.2.1
 
-Unreleased 0.2.1 binds a completion result to the document, caret, and server session that requested it. Moving the caret or changing the document makes an old result unusable. The plugin checks the context again before insertion and applies the validated server range without extending it to a different caret position.
+Plugin version 0.2.1 binds a completion result to the document, caret, and server session that requested it. Moving the caret or changing the document makes an old result unusable. The plugin checks the context again before insertion and applies the validated server range without extending it to a different caret position.
 
 A discarded popup is expected when you move or type before the result arrives. Press Ctrl+Space at the desired position to request a fresh result. These changes are not in the existing 0.2.0 archive.
 

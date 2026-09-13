@@ -24,19 +24,19 @@ An unversioned `documentChanges` edit can require a saved target. Follow the pan
 
 ## Completion disappears after movement
 
-In unreleased 0.2.1, old completion responses are discarded when the document, caret, or server session changes. Request completion again at the desired position. The old range is not extended across intervening text.
+In plugin version 0.2.1, old completion responses are discarded when the document, caret, or server session changes. Request completion again at the desired position. The old range is not extended across intervening text.
 
 ## The server stopped or reported an error
 
 Choose **Show server log** from the plugin menu. After resolving the cause, choose **Restart server**. For released 0.2.0, save inactive mod tabs before restarting, or activate them again after restart so that their unsaved contents reach the server.
 
-Unreleased 0.2.1 contains pipe-write cancellation and bounded message queues. A server that stops reading can no longer hold the editor inside a pipe write. A full queue or malformed frame ends the server session and produces a log message. Malformed JSON messages or feature payloads are contained at dispatch and reported through the same log.
+Plugin version 0.2.1 contains pipe-write cancellation and bounded message queues. A server that stops reading can no longer hold the editor inside a pipe write. A full queue or malformed frame ends the server session and produces a log message. Malformed JSON messages or feature payloads are contained at dispatch and reported through the same log.
 
-These fixes are unreleased. They do not change the behavior of an installed 0.2.0 archive.
+These fixes are included in plugin version 0.2.1. They do not change the behavior of an installed 0.2.0 archive.
 
 ## Orange lines or changing colors after an edit
 
-Unreleased 0.2.1 corrects the folding margin that caused unsaved-change markers to color whole lines orange. It also retains semantic colors on unchanged tokens while waiting for a fresh server response. These fixes require the new plugin DLL; updating only the server cannot fix an installed 0.2.0 DLL.
+Plugin version 0.2.1 corrects the folding margin that caused unsaved-change markers to color whole lines orange. It also retains semantic colors on unchanged tokens while waiting for a fresh server response. These fixes require the new plugin DLL; updating only the server cannot fix an installed 0.2.0 DLL.
 
 ## An LSP update failed
 

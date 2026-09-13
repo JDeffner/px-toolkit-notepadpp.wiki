@@ -1,6 +1,6 @@
 # Settings and updates
 
-Open **Plugins > Paradox Modding Toolkit > Options**. **Save and apply** writes the settings and restarts the language server. The clearer labels, folder browsing, and localization dropdown described here are part of unreleased 0.2.1.
+Open **Plugins > Paradox Modding Toolkit > Options**. **Save and apply** writes the settings and restarts the language server. The clearer labels, folder browsing, and localization dropdown described here are part of plugin version 0.2.1.
 
 | Setting | Purpose |
 |---|---|
@@ -40,4 +40,4 @@ Managed updates require a server archive for the plugin's Windows architecture. 
 
 In released plugin 0.2.0, save open mod files before restarting the server or applying options. The audit found that inactive unsaved tabs are not reopened to the server until activated again.
 
-Unreleased 0.2.1 retains tracked buffer contents across server restarts. After initialization, the plugin resends open documents belonging to the active mod, including inactive tabs with unsaved edits. Tracked files belonging to another mod remain outside that server session and are resent when that mod becomes active.
+Plugin version 0.2.1 retains tracked buffer contents across server restarts. After initialization, the plugin resends open documents belonging to the active mod, including inactive tabs with unsaved edits. Tracked files belonging to another mod remain outside that server session and are resent when that mod becomes active.
