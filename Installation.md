@@ -1,5 +1,7 @@
 # Installation
 
+**Notepad++ plugin 0.2.1 is unreleased and waiting for the new px-lsp release.** The draft packages contain px-lsp 0.3.4 and must be rebuilt and tested before publication. The 0.2.1 links below are not public downloads yet. [Version 0.2.0 (x64 only)](https://github.com/JDeffner/px-toolkit-notepadpp/releases/tag/v0.2.0) remains the latest public release.
+
 **Notepad++ plugin version 0.2.1** supports Windows x86, x64, and ARM64. Each package bundles **px-lsp 0.3.4** and Windows Node; you do not need a separate Node installation. The plugin and the main toolkit have separate version numbers.
 
 ## Windows
