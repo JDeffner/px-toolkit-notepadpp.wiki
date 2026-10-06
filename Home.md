@@ -1,6 +1,6 @@
 # Paradox Modding Toolkit for Notepad++
 
-**Release candidate: plugin 0.2.2 with px-lsp 0.3.8.** The bundled server comes from the [PX Toolkit 0.5.5 prerelease](https://github.com/JDeffner/paradox-modding-toolkit/releases/tag/v0.5.5). The 0.2.2 downloads become available after publication. Until then, [0.2.0 (x64 only)](https://github.com/JDeffner/px-toolkit-notepadpp/releases/tag/v0.2.0) remains the available release.
+**Plugin 0.2.2 with px-lsp 0.3.8.** The bundled server comes from the [PX Toolkit 0.5.5 prerelease](https://github.com/JDeffner/paradox-modding-toolkit/releases/tag/v0.5.5). [Download 0.2.2](https://github.com/JDeffner/px-toolkit-notepadpp/releases/tag/v0.2.2) for x86, x64 or ARM64 Notepad++.
 
 Language tools for Crusader Kings III, Victoria 3, and Europa Universalis V mods. The plugin connects Notepad++ to [px-lsp](https://github.com/JDeffner/paradox-modding-toolkit).
 

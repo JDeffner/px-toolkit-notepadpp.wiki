@@ -1,8 +1,8 @@
 # Development
 
-## Current release candidate
+## Current release
 
-Plugin 0.2.2 bundles LSP 0.3.8 from the toolkit 0.5.5 prerelease. Use a new v0.2.2 tag; the earlier v0.2.1 tag and draft refer to older code. Current results and remaining checks are recorded in [integration validation](https://github.com/JDeffner/px-toolkit-notepadpp/blob/main/docs/notepadpp-integration.md#release-candidate-022-with-lsp-038). ARM64 must pass on a native ARM64 host before publication. The older 0.2.1 test results below do not verify this candidate.
+Plugin 0.2.2 bundles LSP 0.3.8 from the toolkit 0.5.5 prerelease. [CI run 37401363516](https://github.com/JDeffner/px-toolkit-notepadpp/actions/runs/37401363516) passed for source commit `c3b6195` on x86, x64 and native ARM64. Each architecture passed all 57 editor assertions in both light and dark modes. Current results and limits are recorded in [integration validation](https://github.com/JDeffner/px-toolkit-notepadpp/blob/main/docs/notepadpp-integration.md#release-022-with-lsp-038).
 
 See the [release procedure](https://github.com/JDeffner/px-toolkit-notepadpp/blob/main/docs/RELEASING.md).
 
@@ -45,7 +45,7 @@ See [Contributing](https://github.com/JDeffner/px-toolkit-notepadpp/blob/main/CO
 
 ## Reliability fixes in plugin 0.2.1
 
-The reliability fixes are included in plugin version 0.2.1. The existing 0.2.0 archive does not contain them.
+The reliability fixes prepared in 0.2.1 are included in the 0.2.2 release. The existing 0.2.0 archive does not contain them.
 
 An additional rendering fix keeps folding in Notepad++'s folding margin and preserves its change-history margin. This prevents unsaved-change markers from coloring entire lines orange. Native tests check fold controls and change markers after an edit.
 
