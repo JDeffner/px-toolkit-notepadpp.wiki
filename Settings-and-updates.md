@@ -1,6 +1,6 @@
 # Settings and updates
 
-Open **Plugins > Paradox Modding Toolkit > Options**. **Save and apply** writes the settings and restarts the language server. The clearer labels, folder browsing, and localization dropdown described here are part of plugin version 0.2.1.
+Open **Plugins > Paradox Modding Toolkit > Options**. **Save and apply** writes the settings and restarts the language server. The clearer labels, folder browsing, and localization dropdown described here are part of plugin version 0.2.2.
 
 | Setting | Purpose |
 |---|---|
@@ -26,9 +26,11 @@ The saved standard values remain the server's language keys: `english`, `french`
 
 For direct editing, choose **Open settings** from the plugin menu. Settings are stored in the `[px-toolkit]` section of `px-toolkit.ini` in Notepad++'s plugin configuration directory. Use **Restart server** after saving changes to that file. Existing settings are retained during a plugin upgrade; the friendly labels do not change the stored game, language, completion, or hover keys.
 
+![Options with bundled server defaults and localization choices](https://github.com/JDeffner/px-toolkit-notepadpp/blob/main/docs/screenshots/options.png?raw=true)
+
 ## Plugin updates and server updates
 
-**The LSP updates automatically by default. The plugin DLL does not.** Download plugin releases from the repository's [Releases page](https://github.com/JDeffner/px-toolkit-notepadpp/releases), close Notepad++, and replace the complete plugin folder. Publishing a GitHub release does not add a plugin to Plugins Admin.
+**The LSP updates automatically by default. The plugin DLL does not.** Plugin 0.2.2 deliberately bundles LSP 0.3.8 from the toolkit 0.5.5 prerelease. Automatic updates accept newer stable releases only; an older stable server does not replace the bundled one. Download plugin releases from the repository's [Releases page](https://github.com/JDeffner/px-toolkit-notepadpp/releases), close Notepad++, and replace the complete plugin folder. Publishing a GitHub release does not add a plugin to Plugins Admin.
 
 At the first managed server start in each Notepad++ session, the plugin starts a background check, at most once per 24 hours. **Check server updates** bypasses that interval. Downloads are stored under `%LOCALAPPDATA%\PxToolkit\servers\<arch>`, where `<arch>` is `x86`, `x64`, or `arm64`, and do not require administrator access.
 
@@ -40,4 +42,4 @@ Managed updates require a server archive for the plugin's Windows architecture. 
 
 In released plugin 0.2.0, save open mod files before restarting the server or applying options. The audit found that inactive unsaved tabs are not reopened to the server until activated again.
 
-Plugin version 0.2.1 retains tracked buffer contents across server restarts. After initialization, the plugin resends open documents belonging to the active mod, including inactive tabs with unsaved edits. Tracked files belonging to another mod remain outside that server session and are resent when that mod becomes active.
+Plugin version 0.2.2 retains tracked buffer contents across server restarts. After initialization, the plugin resends open documents belonging to the active mod, including inactive tabs with unsaved edits. Tracked files belonging to another mod remain outside that server session and are resent when that mod becomes active.

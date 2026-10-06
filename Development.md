@@ -1,5 +1,11 @@
 # Development
 
+## Current release candidate
+
+Plugin 0.2.2 bundles LSP 0.3.8 from the toolkit 0.5.5 prerelease. Use a new v0.2.2 tag; the earlier v0.2.1 tag and draft refer to older code. Current results and remaining checks are recorded in [integration validation](https://github.com/JDeffner/px-toolkit-notepadpp/blob/main/docs/notepadpp-integration.md#release-candidate-022-with-lsp-038). ARM64 must pass on a native ARM64 host before publication. The older 0.2.1 test results below do not verify this candidate.
+
+See the [release procedure](https://github.com/JDeffner/px-toolkit-notepadpp/blob/main/docs/RELEASING.md).
+
 ## Build and test
 
 Use Windows 10 or later with Visual Studio 2022 Build Tools and the Desktop development with C++ workload. ARM64 builds also need the MSVC ARM64 build tools. The project uses MSBuild and C++17.
@@ -10,7 +16,7 @@ Use Windows 10 or later with Visual Studio 2022 Build Tools and the Desktop deve
 .\test\updater-tests.ps1
 ```
 
-`build.cmd` and `package.cmd` accept `x86`, `x64`, or `arm64`; the default is `x64`. Packaging verifies the pinned server and runtime archives, checks the DLL and Node architecture, and creates `build/PxToolkit-NotepadPlusPlus-0.2.1-win-<arch>.zip`. Helper and transport tests and the server version command run when the host can execute the target. ARM64 cross-builds on x64 skip execution; they do not establish ARM64 runtime behavior.
+`build.cmd` and `package.cmd` accept `x86`, `x64`, or `arm64`; the default is `x64`. Packaging verifies the pinned server and runtime archives, checks the DLL and Node architecture, and creates `build/PxToolkit-NotepadPlusPlus-0.2.2-win-<arch>.zip`. Helper and transport tests and the server version command run when the host can execute the target. ARM64 cross-builds on x64 skip execution; they do not establish ARM64 runtime behavior.
 
 | Argument | MSBuild platform and production directory | Bundled runtime |
 |---|---|---|
@@ -18,7 +24,7 @@ Use Windows 10 or later with Visual Studio 2022 Build Tools and the Desktop deve
 | `x64` | `x64`, `build/x64/Release` | Windows x64 Node 24.18.1 |
 | `arm64` | `ARM64`, `build/ARM64/Release` | Windows ARM64 Node 22.23.2 |
 
-All packages contain the same px-lsp 0.3.4 JavaScript and data. Run package commands one at a time because they share the extracted upstream server directory. CI is configured to build all three architectures and run executable checks and native smoke tests in light and dark modes on matching Windows hosts. Updater tests run in the x64 job. These are configured checks; recorded results are listed in the integration document.
+All current packages contain the same px-lsp 0.3.8 JavaScript and data. Run package commands one at a time because they share the extracted upstream server directory. CI is configured to build all three architectures and run executable checks and native smoke tests in light and dark modes on matching Windows hosts. Updater tests run in the x64 job. These are configured checks; recorded results are listed in the integration document.
 
 [The 0.2.1 release validation run](https://github.com/JDeffner/px-toolkit-notepadpp/actions/runs/34746746249) passed for source commit `9511952` on x86, x64, and native ARM64. Each architecture passed all 56 editor assertions in both light and dark modes. Wine remains experimental and untested.
 

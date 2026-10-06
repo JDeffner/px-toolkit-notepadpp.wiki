@@ -1,6 +1,6 @@
 # Language features
 
-These instructions cover plugin version 0.2.1 and the tools introduced in 0.2.0. Open the plugin menu under **Plugins > Paradox Modding Toolkit**. Shortcuts can be changed in Notepad++'s Shortcut Mapper.
+These instructions cover plugin version 0.2.2 and the tools introduced in 0.2.0. Open the plugin menu under **Plugins > Paradox Modding Toolkit**. Shortcuts can be changed in Notepad++'s Shortcut Mapper.
 
 | Feature | Use |
 |---|---|
@@ -22,6 +22,8 @@ These instructions cover plugin version 0.2.1 and the tools introduced in 0.2.0.
 
 Coverage depends on the game, file type, and available server data. An empty result can mean that there is no result for that location.
 
+![A scripted effect definition and its cross-file reference](https://github.com/JDeffner/px-toolkit-notepadpp/blob/main/docs/screenshots/references.png?raw=true)
+
 ## Preview and apply edits
 
 Rename and supported quick fixes show the affected files and before/after text in the Changes tab. Choose **Apply preview** after reviewing the rows.
@@ -32,12 +34,20 @@ Changes to existing files remain in unsaved tabs. Each existing file has its own
 
 A localization quick fix can create a file on disk. New-file creation has no editor undo operation. File deletion and file rename operations are not supported. Actions that require an unsupported editor command do not execute.
 
-## Completion in 0.2.1
+![Rename preview preserving unrelated unsaved text](https://github.com/JDeffner/px-toolkit-notepadpp/blob/main/docs/screenshots/rename-preview.png?raw=true)
 
-Plugin version 0.2.1 binds a completion result to the document, caret, and server session that requested it. Moving the caret or changing the document makes an old result unusable. The plugin checks the context again before insertion and applies the validated server range without extending it to a different caret position.
+![Localization file creation preview](https://github.com/JDeffner/px-toolkit-notepadpp/blob/main/docs/screenshots/quick-fix.png?raw=true)
+
+## Completion in 0.2.2
+
+Plugin version 0.2.2 binds a completion result to the document, caret, and server session that requested it. Moving the caret or changing the document makes an old result unusable. The plugin checks the context again before insertion and applies the validated server range without extending it to a different caret position.
 
 A discarded popup is expected when you move or type before the result arrives. Press Ctrl+Space at the desired position to request a fresh result. These changes are not in the existing 0.2.0 archive.
 
 ## Colors while editing
 
-In 0.2.1, unchanged semantic tokens keep their colors while the next server response is pending. Tokens changed by an edit use lexical colors until a current semantic result arrives. Folding uses the editor's fold margin and preserves the separate change-history gutter, fixing the orange lines seen after edits in 0.2.0.
+In 0.2.2, unchanged semantic tokens keep their colors while the next server response is pending. Tokens changed by an edit use lexical colors until a current semantic result arrives. Folding uses the editor's fold margin and preserves the separate change-history gutter, fixing the orange lines seen after edits in 0.2.0.
+
+## LSP 0.3.8 compatibility
+
+Version 0.2.2 declares its existing support for versioned document edits and file creation. This lets LSP 0.3.8 offer localization fixes and rename symbols in unsaved buffers. Existing edit previews and change checks still apply.
